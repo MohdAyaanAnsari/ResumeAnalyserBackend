@@ -10,6 +10,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+/* ✅ Add this */
+app.get("/", (req, res) => {
+  res.send("🚀 Server is running...");
+});
+
 app.use("/api/resume", resumeRoutes);
 
 const PORT = process.env.PORT || 5000;
