@@ -1,6 +1,6 @@
 # Resume Analyser Backend
 
-Automated Node.js/Express service that parses PDF resumes and returns a deterministic 10-point AI evaluation via Groq Llama-3.
+Automated Node.js/Express service that parses PDF resumes and returns a deterministic 10-point AI evaluation via Groq qwen/qwen3.8-27b.
 
 - **Live API:** `https://resumeanalyserbackend-lnr4.onrender.com`
 - **Frontend Repo:** `https://github.com/MohdAyaanAnsari/ResumeAnalyserFrontend`
@@ -15,7 +15,7 @@ Client (PDF) ──▶ POST /api/resume/upload (Multer)
                pdf-parse (text extraction)
                       │
                       ▼
-          Groq Llama-3 (10-pt rubric prompt)
+          Groq qwen/qwen3.8-27b (10-pt rubric prompt)
                       │
                       ▼
           JSON Score, Gaps & Suggestions
