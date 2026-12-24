@@ -55,7 +55,7 @@ The AI evaluates every resume against these strict criteria:
 1. **Clone the repository:**
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/MohdAyaanAnsari/ResumeAnalyserBackend.git
    cd ResumeAnalyserBackend-main
    ```
 
