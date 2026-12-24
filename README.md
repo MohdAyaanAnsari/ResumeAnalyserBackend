@@ -1,8 +1,27 @@
 # Resume Analyser Backend
 
-An automated backend service designed to parse PDF resumes and provide an objective, AI-driven evaluation. The system extracts text content and uses the Groq Llama-3 model to generate a structured score based on a deterministic rubric.
+Automated Node.js/Express service that parses PDF resumes and returns a deterministic 10-point AI evaluation via Groq Llama-3.
 
-## 🚀 Features
+- **Live API:** `https://resumeanalyserbackend-lnr4.onrender.com`
+- **Frontend Repo:** `https://github.com/MohdAyaanAnsari/ResumeAnalyserFrontend`
+- **Backend Repo:** `https://github.com/MohdAyaanAnsari/ResumeAnalyserBackend`
+
+## Architecture
+
+```text
+Client (PDF) ──▶ POST /api/resume/upload (Multer)
+                      │
+                      ▼
+               pdf-parse (text extraction)
+                      │
+                      ▼
+          Groq Llama-3 (10-pt rubric prompt)
+                      │
+                      ▼
+          JSON Score, Gaps & Suggestions
+```
+
+##  Features
 
 - **Automated Parsing**: Converts PDF resumes into raw text for analysis.
 - **Deterministic Scoring**: Uses a fixed 10-point rubric to ensure consistency across different resumes.
@@ -10,7 +29,7 @@ An automated backend service designed to parse PDF resumes and provide an object
 - **Keyword Gap Analysis**: Identifies missing technical keywords based on the resume's apparent domain.
 - **Clean Architecture**: Built with Express.js following a Controller-Service-Route pattern.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Runtime**: [Node.js](https://nodejs.org/) (ES Modules)
 - **Framework**: [Express.js](https://expressjs.com/)
@@ -18,7 +37,7 @@ An automated backend service designed to parse PDF resumes and provide an object
 - **PDF Extraction**: [pdf-parse](https://www.npmjs.com/package/pdf-parse)
 - **File Handling**: [Multer](https://github.com/expressjs/multer)
 
-## 📋 Scoring Rubric (10 Points Total)
+##  Scoring Rubric (10 Points Total)
 
 The AI evaluates every resume against these strict criteria:
 
@@ -31,7 +50,7 @@ The AI evaluates every resume against these strict criteria:
 | Projects | 1.5 pts | Tech stack mentions and live links/outcomes |
 | Format & Clarity | 1.0 pt | Conciseness and lack of "walls of text" |
 
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 1. **Clone the repository:**
 
@@ -69,7 +88,7 @@ The AI evaluates every resume against these strict criteria:
    npm start
    ```
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### 1. Health Check
 
@@ -110,7 +129,13 @@ Upload a PDF file for full analysis.
 }
 ```
 
-## 📂 Project Structure
+## Screenshots
+
+- Add API response / Postman screenshot:
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/b3540583-ba42-4c8f-8d8c-9ca97f88ef45" />
+
+
+##  Project Structure
 
 ```plaintext
 ├── controllers/      # Request & Response logic
@@ -118,6 +143,5 @@ Upload a PDF file for full analysis.
 ├── services/         # Groq AI integration & prompt logic
 ├── utils/            # PDF parsing helper
 ├── uploads/          # Temporary storage for uploaded files
-├── server.js         # Application entry point
-└── .env              # Configuration secrets
+└── server.js         # Application entry point
 ```
